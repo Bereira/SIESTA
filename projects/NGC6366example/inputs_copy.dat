@@ -1,0 +1,59 @@
+project_name:	NGC6366example
+cluster_path:	example/NGC_6366.fits
+band_list:	['Gmag', 'BPmag', 'RPmag']
+error_list:	['Gmag_err', 'BPmag_err', 'RPmag_err']
+mag_fit:	['Gmag']
+color_fit:	['BPmag-RPmag']
+membership:	Prob
+data_cuts:	[('Gmag', '<', 19.5), ('BPmag-RPmag', '<', 3.5)]
+mag_binning:	['knuth']
+color_binning:	['knuth']
+bin_number:	[44, 38]
+bin_range:	[(1.338277999999999, 2.9931630000000027), (12.126186, 19.49249)]
+random_iterations:	1000
+cluster_size_eff:	1913.5339999999999
+binary_function_params:	[3.3739063220943617, 0.6627243244418237]
+binary_function_err:	[0.885378366984159, 0.044167737126208334]
+band_for_removal:	Gmag
+removal_function_params:	[18.918766742699802, 3.4212234157978814]
+removal_function_error:	[0.05000735334842456, 0.34056336536014514]
+phot_lim:	19.49249
+mag_error_window:	[1.0, 1.0, 1.0]
+error_functions:	[([12.626186, 13.626186, 14.626186, 15.626186, 16.626186, 17.626186, 18.626186, 19.309338], [0.0005182598971181344, 0.000268170801917031, 0.00028225012075796814, 0.00036615401206414606, 0.0006114642748561573, 0.0010783218336182674, 0.0017162443414026976, 0.0026418332049314482]), ([14.185162, 15.185162, 16.185162, 17.185162, 18.185162, 19.185162, 20.080891], [0.001660671813216263, 0.0013998198282721113, 0.0021779791559468856, 0.005146794327246145, 0.010905769013016129, 0.024373408570885047, 0.04159225187948036]), ([11.375751, 12.375751, 13.375751, 14.375751, 15.375751, 16.375751, 17.375751, 18.2740905], [0.0012384813423730217, 0.000600240650100442, 0.0006821008861458778, 0.0009123402429290306, 0.0022204925360468997, 0.004369252296182276, 0.00989028305600475, 0.016251687277483745])]
+extinction_law_type:	Ferreira+2026
+extinction_law_file:	ExtinctionCoeffs/GaiaEDR3.txt
+fit_RV:	False
+RV_value:	3.1
+grid_path:	example/isochrones
+band_list_iso:	['Gmag', 'G_BPmag', 'G_RPmag']
+inclination:	None
+initial_mass_iso:	Mini
+log_effective_temperature:	logTe
+additional_stellar_parameters:	[]
+starting_logage:	10.1
+starting_mh:	-0.5
+starting_dm:	12.6
+starting_av:	2.3
+log_age_lims:	[10.05, 10.15]
+mh_lims:	[-0.65, -0.4]
+mh_prec:	2
+log_age_prec:	2
+bands_obs_iso:	{'Gmag': 'Gmag', 'BPmag': 'G_BPmag', 'RPmag': 'G_RPmag'}
+mag_fit_iso:	['Gmag']
+color_fit_iso:	['G_BPmag-G_RPmag']
+band_for_removal_iso:	Gmag
+inc_angles:	None
+initial_size:	100000
+binary_min_mass_fraction:	0.1
+logage_prior:	['Box', 10.05, 10.15]
+mh_prior:	['Box', -0.65, -0.4]
+dm_prior:	['Box', 5, 20]
+av_prior:	['Box', 0, 9]
+dav_av_prior:	['Box', 0, 0.3]
+rv_prior:	['Box', 2, 4]
+weight_region:	[]
+walker_num:	30
+stretch_scale_param:	1.5
+max_autocorr_variation:	0.01
+min_chain_lenght:	25
+max_iterations:	20000

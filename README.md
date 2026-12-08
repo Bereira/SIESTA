@@ -1,12 +1,12 @@
 # `SIESTA`: Statistical matchIng between rEal and Synthetic sTellar PopulAtions
 
-The `SIESTA` code is a Python tool developed to statistically fit the global parameters of star clusters, i.e., their metallicities, ages, distances, color excesses, and binary fractions. The code is based on the comparison between the stellar distribution in the observed color-magnitude diagram (CMD) and distributions from synthetic populations. It allows for a flexible choice of photometric system and stellar evolution models.
+The `SIESTA` code is a Python tool developed to statistically fit the global parameters of star clusters, i.e., their metallicities, ages, distances, extinction coefficients, and binary fractions. The code is based on the comparison between the stellar distribution in the observed color-magnitude diagram (CMD) and distributions from synthetic populations. It allows for a flexible choice of photometric system and stellar evolution models.
 
-A complete description of the code can be found at [this paper](https://academic.oup.com/mnras/article/533/4/4210/7746770)
+A complete description of the code can be found at [Ferreira et al., 2024](https://academic.oup.com/mnras/article/533/4/4210/7746770). An important update can be found in Appendix B of [Ferreira & Barbuy, 2026](https://iopscience.iop.org/article/10.3847/1538-3881/aec1dd).
 
 ## Using and referencing `SIESTA`
 
-`SIESTA` is available in the GNU General Public License, version 3.0 (more details in the LICENSE file). If you use SIESTA, we kindly ask that you cite the original paper:
+`SIESTA` is available in the GNU General Public License, version 3.0 (more details in the `LICENSE` file). If you use SIESTA, we kindly ask that you cite the original paper:
 
 ```
 @article{10.1093/mnras/stae2055,
@@ -24,6 +24,8 @@ A complete description of the code can be found at [this paper](https://academic
     eprint = {https://academic.oup.com/mnras/article-pdf/533/4/4210/59075798/stae2055.pdf},
 }
 ```
+
+In the `Changelog` you can find the changes performed in the code. Significant changes are usually associated with scientific papers. If you find any of the features described in them useful, consider citing them as well. 
 
 ## Setting up your environment
 
@@ -56,17 +58,9 @@ jupyter notebook
 
 ## Downloading isochrones
 
-For `SIESTA` to run you'll need a grid of isochrones with uniform spacing in $\log Age$ and $[M/H]$. The isochrones need to be stored individually as `.dat`, files with comma-separated columns, and the first row corresponding to the labels, which must be consistent throughout the grid. You'll also need a `.pkl` file that correlates each file and the corresponding age/metallicity pair. These files can be generated from a *Python* [```defaultdict```](https://docs.python.org/3/library/collections.html#collections.defaultdict) with the structure:
+To run `SIESTA` you will need a grid of isochrones with uniform spacing in $\log Age$ and $[M/H]$. The isochrones must be stored individually as comma-separated `.dat` files in metallicity-discriminated directories, following the naming convention `some_path/mh_value/logage_value`, with `n` replacing `-` and `d` replacing `.`. The number of decimal cases should be consistend and determined by the spacing of the grid.
 
-```
-index[metallicity][logAge] = Corresponding file name
-```
-
-For PARSEC-COLIBRI isochrones, you can download them directly from [this website](http://stev.oapd.inaf.it/cgi-bin/cmd). Alternatively, the [ezPADOVA-2](https://github.com/asteca/ezpadova-2) package can be used for downloading a large number of isochrones automatically. Similarly, MIST isochrones can be downloaded manually from [this website](https://waps.cfa.harvard.edu/MIST/interp_isos.html#), and the [`ezMIST`](https://github.com/mfouesneau/ezmist) package can be used for automatic download.
-
-If you use either of these packages, you can run the Notebook `CreateIsochoneGrid.ipnb` to store them as individual files with the proper naming conventionon to execute `SIESTA`. The Notebook is compatible with PARSEC-COLIBRI isochrones version 3.7 + eZPADOVA-2 with the last comment on Aug 17, 2023, and MIST isochrones version 1.2 + eZMIST with the last commit on Dec 10, 2020
-
-For other stellar evolution models (e.g., BASTI, YY), although `SIESTA` should be able to use them for statistical fitting, there are no public, automatic downloading tools, to the best of my knowledge. 
+For instance, an $[M/H]=-0.50$ isochrone with $\log{\rm age}=9.50$ in a grid where both these parameters are spaced by $0.01\,{\rm dex}$ should be stored as `some_path/MHn0d50/logAge9d50`.
 
 ## Characterizing a star cluster
 
@@ -89,4 +83,6 @@ The `SIESTA` code uses the [``multiprocessing``](https://docs.python.org/3/libra
 
 ## Example
 
-We provide, in this repository, a decontaminated catalog in the $VI$ bands for the cluster [Lindsay 113](http://simbad.cds.unistra.fr/simbad/sim-basic?Ident=Lindsay+113&submit=SIMBAD+search), observed by the [VISCACHA](http://www.astro.iag.usp.br/~viscacha/), as well as a small set of PARSEC-COLIBRI isochrones, with filters and an age and metallicity interval chosen specifically for the analysis of this cluster (for using `SIESTA` in other contexts, you'll probably need to download more isochrones). These are meant to be used as examples: all Notebooks come filled so that you can simply run them for this cluster. You can also change some parameters to see what changes. Hopefully this will help you gain some intuition obn how to use `SIESTA` in your own work. Once you feel confident with your ability to run the code, feel free to delete the examples.
+We provide, in this repository, a decontaminated Gaia DR3 catalog for the cluster NGC 6366 (taken from [Hunt & Reffert, 2023](https://www.aanda.org/articles/aa/full_html/2023/05/aa46285-23/aa46285-23.html)) as well as a minimum sample of [PARSEC+COLIBRI isochrones](https://stev.oapd.inaf.it/cgi-bin/cmd_3.9). The `Initialization.ipynb` Notebook comes already filled with the parameters needed to reproduce the results presented in [Ferreira & Barbuy, 2026](https://iopscience.iop.org/article/10.3847/1538-3881/aec1dd).
+
+This example is meant to give you an intuition into how to run SIESTA and in how isochrones should be stored.
